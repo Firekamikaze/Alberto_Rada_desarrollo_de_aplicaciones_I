@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Confirmar Eliminación</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card border-danger">
+                    <div class="card-header bg-danger text-white">
+                        <h2 class="mb-0">⚠️ Confirmar Eliminación</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="alert alert-warning">
+                            <strong>¿Estás seguro de que quieres eliminar esta actividad?</strong>
+                        </p>
+                        
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <h5>{{ actividad.titulo }}</h5>
+                                <p class="text-muted">{{ actividad.descripcion }}</p>
+                                <small>
+                                    Creado: {{ actividad.fecha_creacion|date:"d/m/Y H:i" }}
+                                </small>
+                            </div>
+                        </div>
+
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="d-flex justify-content-between">
+                                <a href="{% url 'mi_app:lista_actividades' %}" class="btn btn-secondary">
+                                    ← Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-danger">
+                                    🗑️ Sí, Eliminar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
